@@ -1,0 +1,30 @@
+[cerebrium.deployment]
+name = "sip-ai-agent"
+python_version = "3.12"
+include = ["./*", "main.py", "cerebrium.toml"]
+exclude = [".venv"]
+disable_auth = true
+
+[cerebrium.hardware]
+region = "us-east-1"
+provider = "aws"
+compute = "CPU"
+cpu = 2
+memory = 4.0
+gpu_count = 0
+
+[cerebrium.runtime.custom]
+port = 8000
+entrypoint = ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+healthcheck_endpoint = "/"
+
+[cerebrium.scaling]
+min_replicas = 1
+max_replicas = 2
+cooldown = 30
+replica_concurrency = 4
+scaling_metric = "concurrency_utilization"
+scaling_target = 80
+
+[cerebrium.dependencies.paths]
+pip = "requirements.txt"
