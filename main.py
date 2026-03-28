@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request, Response
 import uvicorn
 from pyngrok import ngrok
 from videosdk.plugins.sip import create_sip_manager
-from videosdk.agents import Agent, JobContext, function_tool, RealTimePipeline
+from videosdk.agents import Agent, JobContext, function_tool, Pipeline
 from videosdk.plugins.google import GeminiRealtime, GeminiLiveConfig
 
 load_dotenv()
@@ -20,13 +20,13 @@ def create_agent_pipeline():
     """Function to create the specific pipeline for our agent."""
     model = GeminiRealtime(
         api_key=os.getenv("GOOGLE_API_KEY"),
-        model="gemini-2.0-flash-live-001",
+        model="gemini-3.1-flash-live-preview",
         config=GeminiLiveConfig(
             voice="Leda", # type: ignore
             response_modalities=["AUDIO"], # type: ignore
         ),
     )
-    return RealTimePipeline(model=model)
+    return Pipeline(llm=model)
 
 class SIPAIAgent(Agent):
     """A AI agent for handling voice calls."""
